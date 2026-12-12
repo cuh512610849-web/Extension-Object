@@ -2,32 +2,32 @@
 
 ## Objetivo
 
-Reemplazar el proyecto previo basado en Proxy por un sistema Java completamente jugable
-basado en el patrón estructural Bridge. Integrar el patrón en un Boss Rush temático,
-demostrar las cuatro combinaciones solicitadas, documentar el diseño y publicar el
-resultado en un repositorio completamente nuevo denominado `GoF-Bridge`.
+Integrar el patrón estructural Flyweight en el Boss Rush existente, conservar la mecánica
+jugable y entregar README, pruebas, código, documentación y UML según los criterios
+solicitados. Al finalizar se debe publicar el código en un repositorio completamente nuevo
+llamado `GoF-Flyweight`.
 
 ## Entradas
 
-- Workspace existente con código Java, Maven y un proyecto previo de Proxy.
-- Requisitos funcionales del patrón Bridge con dos abstracciones refinadas y dos canales.
-- Necesidad de preservar una mecánica completa de juego en lugar de una demostración aislada.
-- Entregables obligatorios: README, flujo agéntico y dos diagramas SVG.
+- Workspace existente con código Java, Maven y mecánica previa de Boss Rush.
+- Requisitos: caché interna, cuatro tipos compartidos como máximo, estado extrínseco,
+  demostración directa y integración visible en combate.
+- Entregables obligatorios: README, flujo agéntico y dos diagramas UML SVG.
 
 ## Pasos seguidos
 
 1. Se inspeccionaron Maven, Git, código fuente, pruebas y documentación existentes.
-2. Se confirmó que no existía una implementación previa de Boss Rush reutilizable.
-3. Se eliminó el código de Proxy y se retiraron sus artefactos UML antiguos.
-4. Se creó la jerarquía `Notificacion` y sus variantes básica y urgente.
-5. Se creó el implementador `CanalNotificacion` y los canales consola/correo.
-6. Se diseñó el modelo jugable con cazador, jefes, fases, ataque especial y pociones.
-7. Se integró el Bridge en combate, victoria, derrota, fase crítica y récord.
-8. Se añadió un menú con demostración directa de las cuatro combinaciones.
-9. Se añadieron pruebas JUnit de las variantes, canales y cambio dinámico.
+2. Se confirmó que el Boss Rush ya contenía tres jefes, cazador, fases y resultado final.
+3. Se diseñó `ElementoArena` como interfaz y `TipoElementoArena` como tipo inmutable.
+4. Se creó `FabricaElementosArena` con caché `Map<String, ElementoArena>`.
+5. Se creó `InstanciaElemento` para guardar coordenadas `x`, `y` y estado activo.
+6. Se añadió `DemostracionFlyweight` con 24 ubicaciones y 4 tipos únicos.
+7. Se integró el escenario de 24 elementos al iniciar cada jefe y entrar en fase crítica.
+8. Se convirtió el menú principal para ofrecer Boss Rush y demostración directa.
+9. Se reemplazaron las pruebas previas por pruebas JUnit de reutilización e identidad.
 10. Se actualizaron POM, README y documentación.
-11. Se generaron los dos diagramas UML exclusivos en SVG.
-12. Se ejecutaron limpieza, compilación, pruebas y una ejecución automatizada del menú.
+11. Se retiraron los SVG antiguos de Bridge y se generaron los dos SVG de Flyweight.
+12. Se ejecutarán limpieza, compilación, pruebas y ejecución automatizada.
 
 ## Agentes o herramientas utilizadas
 
@@ -43,27 +43,26 @@ responsable del proyecto.
 
 ## Archivos creados o modificados
 
-- `pom.xml`: artefacto y clase principal Bridge.
-- `src/main/java/notificaciones/abstraccion/`: base y abstracciones refinadas.
-- `src/main/java/notificaciones/implementacion/`: interfaz del canal.
-- `src/main/java/notificaciones/canales/`: implementadores consola y correo.
+- `pom.xml`: artefacto y clase principal Flyweight.
+- `src/main/java/flyweight/`: interfaz y tipo concreto compartido.
+- `src/main/java/fabrica/`: caché y contador de instancias únicas.
+- `src/main/java/contexto/`: estado extrínseco y demostración directa.
 - `src/main/java/juego/`: cazador, jefe y flujo Boss Rush.
-- `src/main/java/ui/Principal.java`: menú principal y demostración directa.
-- `src/test/java/notificaciones/NotificacionBridgeTest.java`: pruebas enfocadas al patrón.
+- `src/main/java/ui/Principal.java`: menú principal y demostraciones.
+- `src/test/java/flyweight/FabricaElementosArenaTest.java`: reutilización e identidad.
 - `README.md`: explicación completa, estructura y ejecución.
 - `docs/flujo_agentico.md`: este registro.
-- `docs/uml/diagrama_clases_bridge.svg`: jerarquías y composición.
-- `docs/uml/diagrama_secuencia_bridge.svg`: secuencia entre cliente, abstracciones y canales.
+- `docs/uml/diagrama_clases_flyweight.svg`: roles y estado intrínseco/extrínseco.
+- `docs/uml/diagrama_secuencia_flyweight.svg`: caché y delegación por ubicación.
 
 ## Validación humana realizada
 
-La persona responsable debe comprobar y registrar:
+Antes de dar por terminado el trabajo, la persona responsable debe comprobar:
 
-- Maven compila sin fuentes obsoletas de Proxy.
-- Las pruebas JUnit pasan.
+- Maven compila sin errores y todas las pruebas JUnit pasan.
 - El JAR inicia y muestra el menú sin errores.
-- La opción de las cuatro combinaciones muestra los cuatro resultados independientes.
-- El Boss Rush permite jugar los tres jefes hasta victoria o derrota.
-- Las alertas críticas aparecen en fase crítica y ataque definitivo.
-- Los diagramas SVG son legibles y contienen ambos roles de jerarquía.
-- El remoto GitHub apunta únicamente al repositorio nuevo `GoF-Bridge`.
+- La opción directa renderiza 24 ubicaciones reutilizando cuatro tipos.
+- Los valores `identityHashCode` confirman referencias compartidas.
+- El Boss Rush permite completar los tres combates hasta victoria o derrota.
+- Los diagramas SVG son legibles, no tienen texto superpuesto y están en `docs/uml`.
+- El remoto GitHub apunta únicamente al repositorio nuevo `GoF-Flyweight`.

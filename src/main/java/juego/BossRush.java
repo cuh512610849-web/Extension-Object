@@ -6,6 +6,8 @@ import notificaciones.abstraccion.NotificacionUrgente;
 import notificaciones.canales.CanalConsola;
 import notificaciones.canales.CanalCorreo;
 import notificaciones.implementacion.CanalNotificacion;
+import contexto.InstanciaElemento;
+import fabrica.FabricaElementosArena;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -17,6 +19,7 @@ public class BossRush {
     private final List<Jefe> jefes;
     private final CanalNotificacion canalConsola = new CanalConsola();
     private final CanalNotificacion canalCorreo = new CanalCorreo("gremio-bravo@bossrush.local");
+    private final FabricaElementosArena fabricaArena = new FabricaElementosArena();
 
     public BossRush(Scanner entrada, Cazador cazador) {
         this.entrada = entrada;
@@ -53,6 +56,7 @@ public class BossRush {
     private boolean combateContra(Jefe jefe) {
         System.out.println("\n------------------------------------------------");
         System.out.println("APARECE: " + jefe.obtenerNombre() + " (vida " + jefe.obtenerVida() + ")");
+        mostrarArena(jefe);
         while (cazador.estaVivo() && jefe.estaVivo()) {
             mostrarEstado(jefe);
             System.out.println("1. Ataque normal");
@@ -93,6 +97,7 @@ public class BossRush {
                         jefe.obtenerNombre() + " entró en fase crítica.");
                 new NotificacionUrgente(canalCorreo).enviar(
                         "Fase crítica detectada en " + jefe.obtenerNombre() + ". El gremio está alerta.");
+                mostrarArena(jefe);
             }
 
             if (jefe.estaVivo()) {
@@ -125,5 +130,26 @@ public class BossRush {
                 + " | Pociones " + cazador.obtenerPociones());
         System.out.println("Jefe: " + jefe.obtenerNombre()
                 + " | Vida " + jefe.obtenerVida());
+    }
+
+    private void mostrarArena(Jefe jefe) {
+        List<InstanciaElemento> elementos = new ArrayList<>();
+        String[] tipos = {"Pilar", "Antorcha", "Runa", "Pinchos"};
+        for (int indice = 0; indice < 24; indice++) {
+            String tipo = tipos[indice % tipos.length];
+            int x = 2 + (indice % 8) * 9;
+            int y = 2 + (indice / 8) * 3;
+            elementos.add(new InstanciaElemento(
+                    fabricaArena.obtener(tipo),
+                    x,
+                    y,
+                    indice % 5 == 0));
+        }
+        System.out.println("\nArena reutilizando el patrón Flyweight:");
+        elementos.forEach(elemento -> elemento.renderizar());
+        System.out.println("Instancias únicas compartidas: "
+                + fabricaArena.obtenerConteoInstanciasUnicas()
+                + " | Referencias de escenario: " + elementos.size()
+                + " | Jefe: " + jefe.obtenerNombre());
     }
 }

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="720" viewBox="0 0 1100 720">
+  <rect width="1100" height="720" fill="#f8fafc"/>
+  <style>
+    .titulo{font:700 26px Arial;fill:#0f172a}
+    .entidad{font:700 15px Arial;fill:#0f172a}
+    .texto{font:13px Arial;fill:#334155}
+    .actor{fill:#dbeafe;stroke:#475569;stroke-width:2}
+    .linea{stroke:#475569;stroke-width:2}
+    .flecha{stroke:#2563eb;stroke-width:2;fill:none}
+    .barra{fill:#dcfce7;stroke:#475569}
+  </style>
+  <text x="550" y="38" text-anchor="middle" class="titulo">Secuencia - reutilización de elementos del escenario</text>
+
+  <rect x="35" y="75" width="150" height="55" rx="8" class="actor"/>
+  <text x="110" y="108" text-anchor="middle" class="entidad">Cliente/Arena</text>
+  <rect x="245" y="75" width="220" height="55" rx="8" class="actor"/>
+  <text x="355" y="108" text-anchor="middle" class="entidad">FabricaElementosArena</text>
+  <rect x="525" y="75" width="180" height="55" rx="8" class="actor"/>
+  <text x="615" y="108" text-anchor="middle" class="entidad">ElementoArena</text>
+  <rect x="765" y="75" width="200" height="55" rx="8" class="actor"/>
+  <text x="865" y="108" text-anchor="middle" class="entidad">InstanciaElemento</text>
+  <rect x="1020" y="75" width="60" height="55" rx="8" class="actor"/>
+  <text x="1050" y="108" text-anchor="middle" class="entidad">Caché</text>
+
+  <g class="linea">
+    <line x1="110" y1="130" x2="110" y2="655"/>
+    <line x1="355" y1="130" x2="355" y2="655"/>
+    <line x1="615" y1="130" x2="615" y2="655"/>
+    <line x1="865" y1="130" x2="865" y2="655"/>
+    <line x1="1050" y1="130" x2="1050" y2="655"/>
+  </g>
+
+  <path d="M110 170 L345 170" class="flecha"/>
+  <polygon points="345,170 333,164 333,176" fill="#2563eb"/>
+  <text x="145" y="158" class="texto">obtener("Pilar")</text>
+  <rect x="343" y="165" width="24" height="72" rx="3" class="barra"/>
+
+  <path d="M355 205 L1040 205" class="flecha"/>
+  <polygon points="1040,205 1028,199 1028,211" fill="#2563eb"/>
+  <text x="610" y="194" class="texto">buscar clave "Pilar"</text>
+  <path d="M1040 228 L365 228" class="flecha" stroke-dasharray="7 5"/>
+  <text x="650" y="218" class="texto">ausente: crear tipo</text>
+
+  <path d="M355 260 L605 260" class="flecha"/>
+  <polygon points="605,260 593,254 593,266" fill="#2563eb"/>
+  <text x="405" y="248" class="texto">new TipoElementoArena(Pilar)</text>
+  <path d="M615 290 L1040 290" class="flecha"/>
+  <polygon points="1040,290 1028,284 1028,296" fill="#2563eb"/>
+  <text x="720" y="278" class="texto">cache.put("Pilar", tipo)</text>
+
+  <path d="M110 335 L855 335" class="flecha"/>
+  <polygon points="855,335 843,329 843,341" fill="#2563eb"/>
+  <text x="145" y="323" class="texto">new InstanciaElemento(tipo, x=12, y=5, activo=true)</text>
+  <rect x="853" y="330" width="24" height="72" rx="3" class="barra"/>
+
+  <path d="M865 380 L625 380" class="flecha"/>
+  <polygon points="625,380 637,374 637,386" fill="#2563eb"/>
+  <text x="690" y="368" class="texto">renderizar(12,5,true)</text>
+  <rect x="603" y="375" width="24" height="48" rx="3" class="barra"/>
+
+  <path d="M110 455 L345 455" class="flecha"/>
+  <polygon points="345,455 333,449 333,461" fill="#2563eb"/>
+  <text x="145" y="443" class="texto">obtener("Pilar") para otra ubicación</text>
+  <path d="M355 490 L1040 490" class="flecha"/>
+  <polygon points="1040,490 1028,484 1028,496" fill="#2563eb"/>
+  <text x="610" y="478" class="texto">buscar clave "Pilar"</text>
+  <path d="M1040 522 L365 522" class="flecha" stroke-dasharray="7 5"/>
+  <text x="650" y="512" class="texto">misma instancia encontrada</text>
+
+  <path d="M865 560 L625 560" class="flecha"/>
+  <polygon points="625,560 637,554 637,566" fill="#2563eb"/>
+  <text x="690" y="548" class="texto">renderizar(84,11,false)</text>
+
+  <rect x="90" y="610" width="930" height="80" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="555" y="640" text-anchor="middle" class="entidad">Resultado</text>
+  <text x="555" y="670" text-anchor="middle" class="texto">24 ubicaciones → 4 tipos únicos; cada contexto pasa (x, y, activo) al mismo Flyweight compartido</text>
+</svg>
