@@ -9,6 +9,7 @@ import notificaciones.canales.CanalConsola;
 import notificaciones.canales.CanalCorreo;
 import notificaciones.implementacion.CanalNotificacion;
 import contexto.DemostracionFlyweight;
+import cliente.DemostracionExtensionObject;
 
 import java.util.Scanner;
 
@@ -18,12 +19,13 @@ public class Principal {
         boolean continuar = true;
         while (continuar) {
             System.out.println("\n=================================");
-            System.out.println("  PATRÓN FLYWEIGHT: BOSS RUSH");
+            System.out.println("  EXTENSION OBJECT: BOSS RUSH");
             System.out.println("=================================");
             System.out.println("1. Jugar Boss Rush");
             System.out.println("2. Demostración directa del Flyweight");
             System.out.println("3. Probar las notificaciones Bridge existentes");
-            System.out.println("4. Salir");
+            System.out.println("4. Demostración directa de Extension Object");
+            System.out.println("5. Salir");
             System.out.print("Seleccione una opción: ");
             String opcion = entrada.nextLine().trim();
 
@@ -43,6 +45,9 @@ public class Principal {
                     demostrarCuatroCombinaciones();
                     break;
                 case "4":
+                    new DemostracionExtensionObject().ejecutar();
+                    break;
+                case "5":
                     continuar = false;
                     System.out.println("Fin del programa.");
                     break;

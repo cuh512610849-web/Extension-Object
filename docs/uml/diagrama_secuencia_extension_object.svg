@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="650" viewBox="0 0 1180 650">
+  <rect width="1180" height="650" fill="#ffffff"/>
+  <text x="590" y="32" text-anchor="middle" font-family="Arial" font-size="24" font-weight="bold">Diagrama de secuencia - Registro y consulta de extensiones</text>
+
+  <rect x="45" y="65" width="180" height="50" rx="6" fill="#fde9e7" stroke="#c00000" stroke-width="2"/>
+  <text x="135" y="96" text-anchor="middle" font-family="Arial" font-size="16" font-weight="bold">Cliente</text>
+  <rect x="315" y="65" width="210" height="50" rx="6" fill="#fff4df" stroke="#bf6b00" stroke-width="2"/>
+  <text x="420" y="96" text-anchor="middle" font-family="Arial" font-size="16" font-weight="bold">Objeto Base Extensible</text>
+  <rect x="605" y="65" width="180" height="50" rx="6" fill="#e2f0d9" stroke="#548235" stroke-width="2"/>
+  <text x="695" y="96" text-anchor="middle" font-family="Arial" font-size="16" font-weight="bold">Interfaz Extensión</text>
+  <rect x="865" y="65" width="260" height="50" rx="6" fill="#dff6f6" stroke="#008c95" stroke-width="2"/>
+  <text x="995" y="96" text-anchor="middle" font-family="Arial" font-size="16" font-weight="bold">Extensión Concreta</text>
+
+  <line x1="135" y1="115" x2="135" y2="610" stroke="#777" stroke-width="2"/>
+  <line x1="420" y1="115" x2="420" y2="610" stroke="#777" stroke-width="2"/>
+  <line x1="695" y1="115" x2="695" y2="610" stroke="#777" stroke-width="2"/>
+  <line x1="995" y1="115" x2="995" y2="610" stroke="#777" stroke-width="2"/>
+
+  <text x="145" y="155" font-family="Arial" font-size="14">1. crear/seleccionar documento</text>
+  <path d="M135 170 L420 170" stroke="#333" stroke-width="2" marker-end="url(#flecha2)"/>
+
+  <text x="145" y="205" font-family="Arial" font-size="14">2. crear InformeRecompensa</text>
+  <path d="M135 220 L995 220" stroke="#333" stroke-width="2" marker-end="url(#flecha2)"/>
+
+  <text x="145" y="255" font-family="Arial" font-size="14">3. registrarExtension(Exportable.class, informe)</text>
+  <path d="M135 270 L420 270" stroke="#333" stroke-width="2" marker-end="url(#flecha2)"/>
+  <rect x="300" y="285" width="240" height="45" rx="5" fill="#f7f7f7" stroke="#777"/>
+  <text x="420" y="313" text-anchor="middle" font-family="Arial" font-size="13">mapa[Exportable] = informe</text>
+
+  <text x="145" y="355" font-family="Arial" font-size="14">4. obtenerExtension(Exportable.class)</text>
+  <path d="M135 370 L420 370" stroke="#333" stroke-width="2" marker-end="url(#flecha2)"/>
+
+  <text x="430" y="405" font-family="Arial" font-size="14">retorna Optional con la extensión disponible</text>
+  <path d="M420 420 L135 420" stroke="#333" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#flecha2)"/>
+
+  <text x="145" y="455" font-family="Arial" font-size="14">5. usar exportar()</text>
+  <path d="M135 470 L695 470" stroke="#333" stroke-width="2" marker-end="url(#flecha2)"/>
+  <path d="M695 485 L995 485" stroke="#333" stroke-width="2" marker-end="url(#flecha2)"/>
+  <text x="705" y="515" font-family="Arial" font-size="13">exportar(): texto exportado</text>
+
+  <text x="145" y="550" font-family="Arial" font-size="14">6. consultar Imprimible</text>
+  <path d="M135 565 L420 565" stroke="#333" stroke-width="2" marker-end="url(#flecha2)"/>
+  <text x="430" y="600" font-family="Arial" font-size="14">retorna Optional vacío; el cliente muestra:</text>
+  <text x="430" y="622" font-family="Arial" font-size="14" font-weight="bold">"Extensión Imprimible no disponible".</text>
+
+  <defs>
+    <marker id="flecha2" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#333"/>
+    </marker>
+  </defs>
+</svg>

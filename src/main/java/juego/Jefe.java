@@ -31,9 +31,9 @@ public class Jefe {
 
     public int atacar() {
         if (vida <= vidaInicial / 2) {
-            return 22;
+            return 16;
         }
-        return 14;
+        return 10;
     }
 
     public boolean puedeUsarAtaqueDefinitivo() {

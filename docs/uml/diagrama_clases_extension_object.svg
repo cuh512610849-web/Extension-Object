@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="620" viewBox="0 0 1180 620">
+  <rect width="1180" height="620" fill="#ffffff"/>
+  <text x="590" y="34" text-anchor="middle" font-family="Arial" font-size="24" font-weight="bold">Diagrama de clases - Extension Object</text>
+
+  <rect x="30" y="85" width="270" height="130" rx="8" fill="#e8f1ff" stroke="#1f4e79" stroke-width="2"/>
+  <text x="165" y="112" text-anchor="middle" font-family="Arial" font-size="16" font-weight="bold">Objeto Base Extensible</text>
+  <line x1="30" y1="125" x2="300" y2="125" stroke="#1f4e79"/>
+  <text x="45" y="150" font-family="Arial" font-size="14">+ registrarExtension(tipo, extension)</text>
+  <text x="45" y="175" font-family="Arial" font-size="14">+ obtenerExtension(tipo): Optional</text>
+  <text x="45" y="200" font-family="Arial" font-size="13">mapa privado por tipo</text>
+
+  <rect x="380" y="85" width="260" height="130" rx="8" fill="#f1e8ff" stroke="#7030a0" stroke-width="2"/>
+  <text x="510" y="112" text-anchor="middle" font-family="Arial" font-size="16" font-weight="bold">DocumentoRegistro</text>
+  <line x1="380" y1="125" x2="640" y2="125" stroke="#7030a0"/>
+  <text x="395" y="150" font-family="Arial" font-size="14">- identificador: String</text>
+  <text x="395" y="175" font-family="Arial" font-size="14">+ obtenerIdentificador()</text>
+  <text x="395" y="200" font-family="Arial" font-size="14">+ obtenerResumenPrincipal()</text>
+  <path d="M300 150 L380 150" fill="none" stroke="#333" stroke-width="2" marker-end="url(#flecha)"/>
+
+  <rect x="365" y="280" width="145" height="105" rx="8" fill="#fff4df" stroke="#bf6b00" stroke-width="2"/>
+  <text x="437" y="308" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold">ExpedienteJefe</text>
+  <text x="380" y="338" font-family="Arial" font-size="13">- nombreJefe</text>
+  <text x="380" y="363" font-family="Arial" font-size="13">- vidaInicial</text>
+  <rect x="530" y="280" width="145" height="105" rx="8" fill="#fff4df" stroke="#bf6b00" stroke-width="2"/>
+  <text x="602" y="308" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold">RegistroCombate</text>
+  <text x="545" y="338" font-family="Arial" font-size="13">- cazador y jefe</text>
+  <text x="545" y="363" font-family="Arial" font-size="13">- rondas y victoria</text>
+  <path d="M510 215 L437 280" fill="none" stroke="#333" stroke-width="2" marker-end="url(#flecha)"/>
+  <path d="M510 215 L602 280" fill="none" stroke="#333" stroke-width="2" marker-end="url(#flecha)"/>
+
+  <rect x="760" y="85" width="170" height="90" rx="8" fill="#e2f0d9" stroke="#548235" stroke-width="2"/>
+  <text x="845" y="112" text-anchor="middle" font-family="Arial" font-size="16" font-weight="bold">Exportable</text>
+  <line x1="760" y1="125" x2="930" y2="125" stroke="#548235"/>
+  <text x="775" y="153" font-family="Arial" font-size="14">+ exportar(): String</text>
+
+  <rect x="760" y="215" width="170" height="90" rx="8" fill="#e2f0d9" stroke="#548235" stroke-width="2"/>
+  <text x="845" y="242" text-anchor="middle" font-family="Arial" font-size="16" font-weight="bold">Imprimible</text>
+  <line x1="760" y1="255" x2="930" y2="255" stroke="#548235"/>
+  <text x="775" y="283" font-family="Arial" font-size="14">+ imprimirEnConsola()</text>
+
+  <rect x="980" y="85" width="170" height="100" rx="8" fill="#dff6f6" stroke="#008c95" stroke-width="2"/>
+  <text x="1065" y="112" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold">DocumentoSistema</text>
+  <line x1="980" y1="125" x2="1150" y2="125" stroke="#008c95"/>
+  <text x="995" y="153" font-family="Arial" font-size="13">implementa Exportable</text>
+
+  <rect x="980" y="215" width="170" height="100" rx="8" fill="#dff6f6" stroke="#008c95" stroke-width="2"/>
+  <text x="1065" y="242" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold">InformeRecompensa</text>
+  <line x1="980" y1="255" x2="1150" y2="255" stroke="#008c95"/>
+  <text x="995" y="283" font-family="Arial" font-size="13">implementa Exportable</text>
+  <text x="995" y="303" font-family="Arial" font-size="13">e Imprimible</text>
+
+  <path d="M930 130 L980 130" fill="none" stroke="#333" stroke-width="2" marker-end="url(#flecha)"/>
+  <path d="M930 260 L980 260" fill="none" stroke="#333" stroke-width="2" marker-end="url(#flecha)"/>
+  <path d="M930 130 L980 260" fill="none" stroke="#333" stroke-width="2" marker-end="url(#flecha)"/>
+
+  <rect x="260" y="455" width="660" height="120" rx="8" fill="#fde9e7" stroke="#c00000" stroke-width="2"/>
+  <text x="590" y="482" text-anchor="middle" font-family="Arial" font-size="16" font-weight="bold">Cliente</text>
+  <text x="290" y="510" font-family="Arial" font-size="14">DemostracionExtensionObject / BossRush</text>
+  <text x="290" y="535" font-family="Arial" font-size="14">1. Registra extensiones opcionales.</text>
+  <text x="290" y="560" font-family="Arial" font-size="14">2. Consulta por tipo y usa solo si Optional contiene la extensión.</text>
+  <path d="M675 330 L590 455" fill="none" stroke="#333" stroke-width="2" marker-end="url(#flecha)"/>
+
+  <defs>
+    <marker id="flecha" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#333"/>
+    </marker>
+  </defs>
+</svg>

@@ -8,6 +8,10 @@ import notificaciones.canales.CanalCorreo;
 import notificaciones.implementacion.CanalNotificacion;
 import contexto.InstanciaElemento;
 import fabrica.FabricaElementosArena;
+import base.RegistroCombate;
+import extensiones.Exportable;
+import extensiones.Imprimible;
+import extensiones.InformeRecompensa;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -57,11 +61,26 @@ public class BossRush {
         System.out.println("\n------------------------------------------------");
         System.out.println("APARECE: " + jefe.obtenerNombre() + " (vida " + jefe.obtenerVida() + ")");
         mostrarArena(jefe);
+        int rondas = 0;
+        RegistroCombate registro = new RegistroCombate(
+                "COM-" + (jefes.indexOf(jefe) + 1),
+                cazador.obtenerNombre(),
+                jefe.obtenerNombre(),
+                0,
+                false);
+        registro.registrarExtension(Exportable.class,
+                new InformeRecompensa("Recompensa disponible al completar " + jefe.obtenerNombre() + "."));
+        if (jefes.indexOf(jefe) == 1) {
+            registro.registrarExtension(Imprimible.class,
+                    new InformeRecompensa("Consejo táctico: usa pociones antes de fase crítica."));
+        }
         while (cazador.estaVivo() && jefe.estaVivo()) {
+            rondas++;
             mostrarEstado(jefe);
             System.out.println("1. Ataque normal");
             System.out.println("2. Ataque especial (necesita 100 de energía)");
             System.out.println("3. Usar poción");
+            System.out.println("4. Consultar extensiones del registro de combate");
             System.out.print("Elige una acción: ");
             String opcion = entrada.nextLine().trim();
 
@@ -87,6 +106,14 @@ public class BossRush {
                 }
                 new NotificacionBasica(canalCorreo).enviar(
                         cazador.obtenerNombre() + " usó una poción de gremio.");
+            } else if ("4".equals(opcion)) {
+                registro.obtenerExtension(Exportable.class).ifPresentOrElse(
+                        exportable -> System.out.println("Registro disponible: " + exportable.exportar()),
+                        () -> System.out.println("Extensión Exportable no disponible."));
+                registro.obtenerExtension(Imprimible.class).ifPresentOrElse(
+                        imprimible -> imprimible.imprimirEnConsola(),
+                        () -> System.out.println("Extensión Imprimible no disponible en este registro."));
+                continue;
             } else {
                 new NotificacionUrgente(canalConsola).enviar("Acción no válida.");
                 continue;
@@ -116,6 +143,17 @@ public class BossRush {
         if (jefe.estaVivo()) {
             return false;
         }
+        RegistroCombate victoriaCombate = new RegistroCombate(
+                "COM-" + (jefes.indexOf(jefe) + 1),
+                cazador.obtenerNombre(),
+                jefe.obtenerNombre(),
+                rondas,
+                true);
+        victoriaCombate.registrarExtension(Exportable.class,
+                new InformeRecompensa("Victoria confirmada tras " + rondas + " rondas."));
+        System.out.println(victoriaCombate.obtenerResumenPrincipal());
+        victoriaCombate.obtenerExtension(Exportable.class).ifPresent(
+                exportable -> System.out.println("Exportación disponible: " + exportable.exportar()));
         new NotificacionBasica(canalConsola).enviar(
                 "Victoria sobre " + jefe.obtenerNombre() + ".");
         new NotificacionBasica(canalCorreo).enviar(

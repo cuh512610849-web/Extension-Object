@@ -8,8 +8,8 @@ public class Cazador {
 
     public Cazador(String nombre) {
         this.nombre = nombre;
-        this.vida = 100;
-        this.pociones = 3;
+        this.vida = 150;
+        this.pociones = 8;
         this.energiaEspecial = 0;
     }
 
@@ -21,7 +21,7 @@ public class Cazador {
 
     public int atacar() {
         energiaEspecial = Math.min(100, energiaEspecial + 25);
-        return 18;
+        return 25;
     }
 
     public int ataqueEspecial() {
@@ -29,15 +29,15 @@ public class Cazador {
             return 0;
         }
         energiaEspecial = 0;
-        return 38;
+        return 50;
     }
 
     public boolean usarPocion() {
-        if (pociones <= 0 || vida >= 100) {
+        if (pociones <= 0 || vida >= 150) {
             return false;
         }
         pociones--;
-        vida = Math.min(100, vida + 35);
+        vida = Math.min(150, vida + 50);
         return true;
     }
 
