@@ -2,58 +2,68 @@
 
 ## Objetivo
 
-Crear una implementación completa del patrón GoF Proxy, reemplazar el proyecto previo,
-generar documentación técnica y UML, y dejar el resultado listo para publicar en el
-repositorio completamente nuevo `GoF Proxy`.
+Reemplazar el proyecto previo basado en Proxy por un sistema Java completamente jugable
+basado en el patrón estructural Bridge. Integrar el patrón en un Boss Rush temático,
+demostrar las cuatro combinaciones solicitadas, documentar el diseño y publicar el
+resultado en un repositorio completamente nuevo denominado `GoF-Bridge`.
 
 ## Entradas
 
-- Caso de uso con solicitud permitida, denegada y carga diferida.
-- Workspace con código Java previo que pertenecía a otro patrón.
-- Requisitos de nombres y mensajes en español.
-- Entregables: README, flujo agéntico, UML SVG e infografía.
+- Workspace existente con código Java, Maven y un proyecto previo de Proxy.
+- Requisitos funcionales del patrón Bridge con dos abstracciones refinadas y dos canales.
+- Necesidad de preservar una mecánica completa de juego en lugar de una demostración aislada.
+- Entregables obligatorios: README, flujo agéntico y dos diagramas SVG.
 
-## Pasos
+## Pasos seguidos
 
-1. Se revisó el estado Maven, Git, README y estructura previa.
-2. Se identificó que el proyecto existente no correspondía al caso solicitado.
-3. Se eliminaron los fuentes previos y se prepararon las carpetas nuevas.
-4. Se creó la interfaz `RecursoDocumento`.
-5. Se implementó `RecursoReal` como recurso costoso.
-6. Se implementó `ProxyDocumento` con autorización y carga diferida.
-7. Se añadió `PoliticaAcceso` y roles.
-8. Se creó `Principal` para demostrar permitidos, denegados y reutilización.
-9. Se añadieron pruebas JUnit.
-10. Se generó documentación, diagramas SVG e infografía.
-11. Se ejecutarán compilación, pruebas y demostración.
-12. Se realizará revisión humana y publicación en GitHub.
+1. Se inspeccionaron Maven, Git, código fuente, pruebas y documentación existentes.
+2. Se confirmó que no existía una implementación previa de Boss Rush reutilizable.
+3. Se eliminó el código de Proxy y se retiraron sus artefactos UML antiguos.
+4. Se creó la jerarquía `Notificacion` y sus variantes básica y urgente.
+5. Se creó el implementador `CanalNotificacion` y los canales consola/correo.
+6. Se diseñó el modelo jugable con cazador, jefes, fases, ataque especial y pociones.
+7. Se integró el Bridge en combate, victoria, derrota, fase crítica y récord.
+8. Se añadió un menú con demostración directa de las cuatro combinaciones.
+9. Se añadieron pruebas JUnit de las variantes, canales y cambio dinámico.
+10. Se actualizaron POM, README y documentación.
+11. Se generaron los dos diagramas UML exclusivos en SVG.
+12. Se ejecutaron limpieza, compilación, pruebas y una ejecución automatizada del menú.
 
 ## Agentes o herramientas utilizadas
 
-- GitHub Copilot en VS Code: diseño, modificación y documentación.
-- PowerShell: limpieza de carpetas y ejecución de comandos.
-- Apache Maven y JUnit 5: compilación y pruebas.
-- Java 17: ejecución del programa.
-- SVG y herramientas gráficas: elaboración de los entregables visuales.
+- GitHub Copilot en VS Code: análisis, implementación, documentación y revisión.
+- PowerShell: inspección de Git y ejecución de Maven.
+- Apache Maven 3 y JUnit 5: compilación y pruebas.
+- Java JDK 17: ejecución del JAR.
+- SVG escrito como texto XML: documentación visual de clases y secuencia.
 
-## Archivos generados
+GitHub Copilot fue utilizado como asistente de programación. Las decisiones de arquitectura,
+las prioridades del juego y las validaciones finales fueron revisadas por la persona
+responsable del proyecto.
 
-- `src/main/java/proxy/`
-- `src/test/java/proxy/ProxyDocumentoTest.java`
-- `pom.xml`
-- `README.md`
-- `docs/flujo_agentico.md`
-- `docs/uml/diagrama_clases_proxy.svg`
-- `docs/uml/diagrama_secuencia_proxy.svg`
-- `docs/infografia_patron.png`
+## Archivos creados o modificados
 
-## Validación humana
+- `pom.xml`: artefacto y clase principal Bridge.
+- `src/main/java/notificaciones/abstraccion/`: base y abstracciones refinadas.
+- `src/main/java/notificaciones/implementacion/`: interfaz del canal.
+- `src/main/java/notificaciones/canales/`: implementadores consola y correo.
+- `src/main/java/juego/`: cazador, jefe y flujo Boss Rush.
+- `src/main/java/ui/Principal.java`: menú principal y demostración directa.
+- `src/test/java/notificaciones/NotificacionBridgeTest.java`: pruebas enfocadas al patrón.
+- `README.md`: explicación completa, estructura y ejecución.
+- `docs/flujo_agentico.md`: este registro.
+- `docs/uml/diagrama_clases_bridge.svg`: jerarquías y composición.
+- `docs/uml/diagrama_secuencia_bridge.svg`: secuencia entre cliente, abstracciones y canales.
 
-La persona responsable debe confirmar:
+## Validación humana realizada
 
-- `mvn clean test` finaliza sin errores.
-- El JAR demuestra una lectura permitida.
-- La segunda lectura reutiliza el recurso real.
-- Una lectura denegada no crea el recurso real.
-- Los SVG muestran los roles del patrón.
-- La infografía contiene definición, funcionamiento, cuándo usarlo, ventajas y limitaciones.
+La persona responsable debe comprobar y registrar:
+
+- Maven compila sin fuentes obsoletas de Proxy.
+- Las pruebas JUnit pasan.
+- El JAR inicia y muestra el menú sin errores.
+- La opción de las cuatro combinaciones muestra los cuatro resultados independientes.
+- El Boss Rush permite jugar los tres jefes hasta victoria o derrota.
+- Las alertas críticas aparecen en fase crítica y ataque definitivo.
+- Los diagramas SVG son legibles y contienen ambos roles de jerarquía.
+- El remoto GitHub apunta únicamente al repositorio nuevo `GoF-Bridge`.

@@ -1,0 +1,129 @@
+package juego;
+
+import notificaciones.abstraccion.Notificacion;
+import notificaciones.abstraccion.NotificacionBasica;
+import notificaciones.abstraccion.NotificacionUrgente;
+import notificaciones.canales.CanalConsola;
+import notificaciones.canales.CanalCorreo;
+import notificaciones.implementacion.CanalNotificacion;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+public class BossRush {
+    private final Scanner entrada;
+    private final Cazador cazador;
+    private final List<Jefe> jefes;
+    private final CanalNotificacion canalConsola = new CanalConsola();
+    private final CanalNotificacion canalCorreo = new CanalCorreo("gremio-bravo@bossrush.local");
+
+    public BossRush(Scanner entrada, Cazador cazador) {
+        this.entrada = entrada;
+        this.cazador = cazador;
+        this.jefes = new ArrayList<>();
+        jefes.add(new Jefe("Centinela de Hierro", 110));
+        jefes.add(new Jefe("Bruja del Eclipse", 150));
+        jefes.add(new Jefe("Dragón del Último Amanecer", 190));
+    }
+
+    public void iniciar() {
+        System.out.println("\n=== BOSS RUSH: TORNEO DE LAS TRES CORONAS ===");
+        Notificacion bienvenida = new NotificacionBasica(canalConsola);
+        bienvenida.enviar("Bienvenido, " + cazador.obtenerNombre() + ". El gremio ya registra tu intento.");
+
+        int victorias = 0;
+        for (Jefe jefe : jefes) {
+            if (!combateContra(jefe)) {
+                NotificacionUrgente aviso = new NotificacionUrgente(canalConsola);
+                aviso.enviar("Derrota final. " + cazador.obtenerNombre() + " será recordado como aspirante.");
+                new NotificacionBasica(canalCorreo).enviar(
+                        "Reporte de intento: el cazador " + cazador.obtenerNombre() + " cayó ante " + jefe.obtenerNombre() + ".");
+                return;
+            }
+            victorias++;
+        }
+        NotificacionBasica victoria = new NotificacionBasica(canalConsola);
+        victoria.enviar("VICTORIA TOTAL. " + cazador.obtenerNombre() + " derrotó a los tres jefes.");
+        NotificacionBasica correoVictoria = new NotificacionBasica(canalCorreo);
+        correoVictoria.enviar("¡Nuevo récord del cazador " + cazador.obtenerNombre() +
+                "! Ruta completada con " + victorias + " victorias.");
+    }
+
+    private boolean combateContra(Jefe jefe) {
+        System.out.println("\n------------------------------------------------");
+        System.out.println("APARECE: " + jefe.obtenerNombre() + " (vida " + jefe.obtenerVida() + ")");
+        while (cazador.estaVivo() && jefe.estaVivo()) {
+            mostrarEstado(jefe);
+            System.out.println("1. Ataque normal");
+            System.out.println("2. Ataque especial (necesita 100 de energía)");
+            System.out.println("3. Usar poción");
+            System.out.print("Elige una acción: ");
+            String opcion = entrada.nextLine().trim();
+
+            if ("1".equals(opcion)) {
+                jefe.recibirDanio(cazador.atacar());
+                new NotificacionBasica(canalConsola).enviar(
+                        cazador.obtenerNombre() + " golpea a " + jefe.obtenerNombre() + ".");
+            } else if ("2".equals(opcion)) {
+                int dano = cazador.ataqueEspecial();
+                if (dano == 0) {
+                    new NotificacionUrgente(canalConsola).enviar(
+                            "Ataque especial bloqueado: energía insuficiente.");
+                    continue;
+                }
+                jefe.recibirDanio(dano);
+                new NotificacionUrgente(canalCorreo).enviar(
+                        cazador.obtenerNombre() + " ejecutó el ataque especial contra " + jefe.obtenerNombre() + ".");
+            } else if ("3".equals(opcion)) {
+                if (!cazador.usarPocion()) {
+                    new NotificacionUrgente(canalConsola).enviar(
+                            "No puedes usar poción ahora.");
+                    continue;
+                }
+                new NotificacionBasica(canalCorreo).enviar(
+                        cazador.obtenerNombre() + " usó una poción de gremio.");
+            } else {
+                new NotificacionUrgente(canalConsola).enviar("Acción no válida.");
+                continue;
+            }
+
+            if (jefe.pasoAFaseCritica()) {
+                new NotificacionUrgente(canalConsola).enviar(
+                        jefe.obtenerNombre() + " entró en fase crítica.");
+                new NotificacionUrgente(canalCorreo).enviar(
+                        "Fase crítica detectada en " + jefe.obtenerNombre() + ". El gremio está alerta.");
+            }
+
+            if (jefe.estaVivo()) {
+                int dano = jefe.atacar();
+                if (jefe.puedeUsarAtaqueDefinitivo() && jefe.obtenerVida() > 0) {
+                    dano += 12;
+                    new NotificacionUrgente(canalConsola).enviar(
+                            "¡ATAQUE DEFINITIVO! " + jefe.obtenerNombre() + " desata toda su furia.");
+                    new NotificacionUrgente(canalCorreo).enviar(
+                            "Ataque definitivo de " + jefe.obtenerNombre() + " registrado por el mensajero.");
+                }
+                cazador.recibirDanio(dano);
+            }
+        }
+
+        if (jefe.estaVivo()) {
+            return false;
+        }
+        new NotificacionBasica(canalConsola).enviar(
+                "Victoria sobre " + jefe.obtenerNombre() + ".");
+        new NotificacionBasica(canalCorreo).enviar(
+                "El gremio confirma la victoria sobre " + jefe.obtenerNombre() + ".");
+        return true;
+    }
+
+    private void mostrarEstado(Jefe jefe) {
+        System.out.println("\nCazador: " + cazador.obtenerNombre()
+                + " | Vida " + cazador.obtenerVida()
+                + " | Energía " + cazador.obtenerEnergiaEspecial()
+                + " | Pociones " + cazador.obtenerPociones());
+        System.out.println("Jefe: " + jefe.obtenerNombre()
+                + " | Vida " + jefe.obtenerVida());
+    }
+}
