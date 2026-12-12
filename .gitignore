@@ -1,13 +1,5 @@
-/target/
-/out/
-/out-juego/
+target/
 .idea/
 .vscode/
-*.class
-records.properties
-/target
-/target/
-.idea/
 *.iml
-.vscode/
 *.class
